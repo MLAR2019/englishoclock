@@ -2,7 +2,7 @@ export const siteConfig = {
   brand: "English O'Clock",
   whatsappNumber: '+5491150103082',
   email: 'support@englishoclock.com.ar',
-  instagramUrl: '@englishoclock.ar',
+  instagramUrl: '@englishoclock.ba',
   domain: 'www.englishoclock.com.ar',
 }
 
