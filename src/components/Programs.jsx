@@ -3,8 +3,8 @@ import { whatsappLink } from '../config/siteConfig'
 
 const programs = [
   {
-    icon: GraduationCap, title: 'Apoyo Escolar', audience: 'Alumnos de primaria y secundaria',
-    items: ['Ayuda con tareas y trabajos prácticos', 'Preparación de exámenes y recuperatorios', 'Refuerzo de gramática y vocabulario'],
+    icon: Sparkles, title: 'Clases Personalizadas', audience: 'Vocabulario específico, 1 a 1',
+    items: ['Tecnología, finanzas, salud o legal', 'Exposiciones y objetivos puntuales', 'Plan diseñado para tu necesidad'],
     span: 'lg:col-span-2',
   },
   {
@@ -25,8 +25,8 @@ const programs = [
     items: ['Aeropuertos y hoteles', 'Restaurantes y transporte', 'Situaciones reales de viaje'],
   },
   {
-    icon: Sparkles, title: 'Clases Personalizadas', audience: 'Vocabulario específico, 1 a 1',
-    items: ['Tecnología, finanzas, salud o legal', 'Exposiciones y objetivos puntuales', 'Plan diseñado para tu necesidad'],
+    icon: GraduationCap, title: 'Apoyo Escolar', audience: 'Alumnos de primaria y secundaria',
+    items: ['Ayuda con tareas y trabajos prácticos', 'Preparación de exámenes y recuperatorios', 'Refuerzo de gramática y vocabulario'],
     span: 'lg:col-span-2',
   },
 ]
