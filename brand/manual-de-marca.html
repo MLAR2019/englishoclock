@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>English O'Clock · Manual de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#012169; --ink:#00103A; --red:#C8102E; --red-dark:#9E0D24;
+    --white:#fff; --paper:#F6F7FB; --mist:#E4E9F4; --slate:#1F2937; --muted:#566074;
+    --display:"Plus Jakarta Sans",system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--slate);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+  a{color:var(--navy)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0;border-top:1px solid var(--mist)}
+  .eyebrow{font:600 .8rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:flex;gap:10px;align-items:center}
+  .eyebrow b{color:var(--navy)}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:14px}
+  h3{font-size:1.2rem;font-weight:700;margin:32px 0 10px}
+  .lead{font-size:1.1rem;color:var(--muted);max-width:660px;margin-bottom:32px}
+  p+p{margin-top:12px}
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--paper);border-radius:20px;padding:24px;border:1px solid var(--mist)}
+  .card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .card.dark h3,.card.dark h4{color:#fff}
+  .tag{display:inline-block;font:600 .75rem var(--display);padding:4px 10px;border-radius:99px;background:var(--mist);color:var(--navy)}
+  .tag.ok{background:#DCF3E4;color:#14532D}.tag.no{background:#FBE0E4;color:#8A0C20}
+
+  /* cover */
+  .cover{background:var(--ink);color:#fff;padding:0;border:0;position:relative;overflow:hidden;min-height:92vh;display:flex;align-items:center}
+  .cover .cross{position:absolute;inset:0;opacity:.9;pointer-events:none}
+  .cover .wrap{position:relative;padding-top:60px;padding-bottom:60px}
+  .cover h1{color:#fff;font-size:clamp(2.6rem,7vw,5rem);font-weight:800;margin:28px 0 12px}
+  .cover h1 em{font-style:normal;color:#fff;background:var(--red);padding:0 .18em;border-radius:.15em}
+  .cover p{color:#C7D2EA;font-size:1.15rem;max-width:520px}
+  .meta{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;font:500 .85rem var(--display);color:#9FB0D3}
+
+  nav.toc{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--mist)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+  nav.toc a{white-space:nowrap;text-decoration:none;font:600 .85rem var(--display);color:var(--muted);padding:6px 12px;border-radius:99px}
+  nav.toc a:hover{background:var(--mist);color:var(--navy)}
+
+  /* logo */
+  .logo{display:inline-flex;align-items:center;gap:12px}
+  .logo svg{width:52px;height:52px;flex:none}
+  .logo span{font:800 1.9rem var(--display);letter-spacing:-.03em;color:var(--ink)}
+  .logo span i{font-style:normal;color:var(--red)}
+  .logo.rev span{color:#fff}
+  .stage{border-radius:20px;padding:44px 24px;display:grid;place-items:center;border:1px solid var(--mist)}
+  .stage.navy{background:var(--navy);border-color:var(--navy)}
+  .stage.red{background:var(--red);border-color:var(--red)}
+  .stage.paper{background:var(--paper)}
+  .clear{position:relative;padding:34px;border:2px dashed var(--red);border-radius:6px;display:inline-block}
+  .clear::before{content:"x";position:absolute;top:6px;left:50%;font:700 .8rem var(--display);color:var(--red)}
+
+  /* colors */
+  .sw{border-radius:20px;overflow:hidden;border:1px solid var(--mist);background:#fff;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;width:100%}
+  .sw .chip{height:140px;display:flex;align-items:flex-end;padding:14px;font:700 1rem var(--display)}
+  .sw dl{padding:14px 16px;font-size:.85rem;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+  .sw dt{color:var(--muted)}.sw dd{font-weight:600;font-variant-numeric:tabular-nums}
+  .sw:hover{box-shadow:0 8px 24px rgba(1,33,105,.15)}
+  .bar{display:flex;height:72px;border-radius:16px;overflow:hidden;margin:12px 0 8px}
+  .bar div{display:grid;place-items:center;font:700 .85rem var(--display);color:#fff}
+  .pair{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:14px;font:600 .95rem var(--display)}
+  .pair small{font:500 .78rem var(--body);opacity:.9}
+
+  /* type */
+  .spec{font-family:var(--display);font-weight:800;font-size:clamp(3rem,9vw,6rem);line-height:1;color:var(--navy)}
+  .scale>div{display:flex;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--mist)}
+  .scale small{width:130px;flex:none;color:var(--muted);font-size:.78rem}
+
+  /* ui */
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 26px;font:600 1rem var(--display);border:2px solid transparent;cursor:pointer}
+  .btn.p{background:var(--red);color:#fff}.btn.s{border-color:var(--navy);color:var(--navy);background:transparent}.btn.n{background:var(--navy);color:#fff}
+  .stripe{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--navy) 0 45%,#fff 45% 50%,var(--red) 50% 55%,#fff 55% 60%,var(--navy) 60%);border:1px solid var(--mist)}
+
+  ul.dd{list-style:none;padding:0;display:grid;gap:10px}
+  ul.dd li{padding-left:28px;position:relative}
+  ul.dd li::before{content:"✓";position:absolute;left:0;color:#14532D;font-weight:800}
+  ul.dd.no li::before{content:"✕";color:var(--red)}
+  .bubble{background:#DCF8C6;border-radius:4px 16px 16px 16px;padding:12px 14px;max-width:320px;font-size:.92rem;box-shadow:0 1px 2px rgba(0,0,0,.12);color:#111}
+  .post{aspect-ratio:1;border-radius:20px;background:var(--navy);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .post h4{color:#fff;font-size:1.8rem;font-weight:800;position:relative}
+  .post h4 em{font-style:normal;color:#fff;background:var(--red);padding:0 .15em;border-radius:.12em}
+  .post .cross{position:absolute;right:-40px;bottom:-40px;width:220px;opacity:.35}
+  footer{background:var(--ink);color:#9FB0D3;padding:40px 0;font-size:.9rem;text-align:center}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font:600 .9rem var(--display);transition:.25s}
+  .toast.on{transform:translateX(-50%)}
+  :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  @media print{nav.toc,.toast{display:none}section{break-inside:avoid;padding:40px 0}}
+</style>
+</head>
+<body>
+
+<!-- SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#012169"/>
+    <circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M32 21v11l7 4" fill="none" stroke="#C8102E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mark-rev" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#fff"/>
+    <circle cx="32" cy="32" r="18" fill="none" stroke="#012169" stroke-width="4"/>
+    <path d="M32 21v11l7 4" fill="none" stroke="#C8102E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mark-red" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#fff"/>
+    <circle cx="32" cy="32" r="18" fill="none" stroke="#C8102E" stroke-width="4"/>
+    <path d="M32 21v11l7 4" fill="none" stroke="#012169" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <!-- Cruz de marca: derivada de la cruz de la bandera, sin diagonales -->
+  <symbol id="cross" viewBox="0 0 200 200">
+    <rect x="80" y="0" width="40" height="200" fill="#fff"/><rect x="0" y="80" width="200" height="40" fill="#fff"/>
+    <rect x="90" y="0" width="20" height="200" fill="#C8102E"/><rect x="0" y="90" width="200" height="20" fill="#C8102E"/>
+  </symbol>
+</svg>
+
+<header class="cover">
+  <svg class="cross" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g transform="translate(720 -40) scale(3.2)"><use href="#cross" width="200" height="200"/></g>
+    <rect width="1200" height="700" fill="url(#fade)"/>
+    <defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#00103A"/><stop offset=".55" stop-color="#00103A" stop-opacity=".85"/><stop offset="1" stop-color="#00103A" stop-opacity="0"/></linearGradient></defs>
+  </svg>
+  <div class="wrap">
+    <div class="logo rev"><svg><use href="#mark-rev"/></svg><span>English <i>O'</i>Clock</span></div>
+    <h1>Manual<br />de <em>marca</em></h1>
+    <p>Cómo se ve, suena y se comporta English O'Clock. Una guía para que todo lo que publiquemos se sienta inconfundiblemente nuestro.</p>
+    <div class="meta"><span>Versión 1.0</span><span>Diciembre 2026</span><span>www.englishoclock.com.ar</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Índice"><div class="wrap">
+  <a href="#esencia">Esencia</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#tipografia">Tipografía</a>
+  <a href="#grafico">Recurso gráfico</a><a href="#ui">Interfaz</a><a href="#voz">Voz y tono</a><a href="#aplicaciones">Aplicaciones</a>
+</div></nav>
+
+<main>
+<section id="esencia"><div class="wrap">
+  <div class="eyebrow"><b>01</b> Esencia</div>
+  <h2>Inglés a tu hora</h2>
+  <p class="lead">English O'Clock une dos ideas: la tradición británica de la puntualidad y la libertad de aprender cuando mejor te queda. Serios en el método, cercanos en el trato.</p>
+  <div class="grid g3">
+    <div class="card"><h4>Propósito</h4><p>Que cualquier persona o equipo hable inglés con confianza, sin que las clases choquen con su vida.</p></div>
+    <div class="card"><h4>Promesa</h4><p>Clases 100% virtuales, en vivo y con horarios a medida. Práctico, personalizado, con seguimiento.</p></div>
+    <div class="card"><h4>Origen del nombre</h4><p><i>O'Clock</i> es "en punto". Cada clase empieza a tu hora, y el reloj es nuestro símbolo.</p></div>
+  </div>
+  <h3>Personalidad</h3>
+  <div class="grid g3">
+    <div class="card dark"><h4>Británica contemporánea</h4><p>Elegante y sobria, sin solemnidad. Azul profundo y un toque de rojo.</p></div>
+    <div class="card dark"><h4>Cercana</h4><p>Hablamos de vos, en español claro. Somos tu profe, no un manual.</p></div>
+    <div class="card dark"><h4>Orientada a resultados</h4><p>Cada mensaje apunta a un objetivo concreto: reuniones, entrevistas, viajes, exámenes.</p></div>
+  </div>
+</div></section>
+
+<section id="logo"><div class="wrap">
+  <div class="eyebrow"><b>02</b> Logo</div>
+  <h2>Un reloj, una marca</h2>
+  <p class="lead">El isotipo es un reloj minimalista: aro blanco sobre azul marino y una aguja roja que marca “la hora”. El nombre se compone en Plus Jakarta Sans ExtraBold, con <b>O'</b> en rojo.</p>
+  <div class="stage paper"><div class="logo"><svg><use href="#mark"/></svg><span>English <i>O'</i>Clock</span></div></div>
+
+  <h3>Versiones</h3>
+  <div class="grid g3">
+    <div><div class="stage paper"><div class="logo"><svg><use href="#mark"/></svg><span>English <i>O'</i>Clock</span></div></div><p style="margin-top:8px;font-size:.85rem">Principal · fondos claros</p></div>
+    <div><div class="stage navy"><div class="logo rev"><svg><use href="#mark-rev"/></svg><span>English <i style="color:#FF5A72">O'</i>Clock</span></div></div><p style="margin-top:8px;font-size:.85rem">Reversa · azul marino (O' en rojo claro #FF5A72 para contraste)</p></div>
+    <div><div class="stage red"><div class="logo rev"><svg><use href="#mark-red"/></svg><span>English O'Clock</span></div></div><p style="margin-top:8px;font-size:.85rem">Monocromática blanca · sobre rojo</p></div>
+  </div>
+
+  <h3>Zona de respeto y tamaño mínimo</h3>
+  <div class="grid g2">
+    <div class="card"><div class="clear"><div class="logo"><svg><use href="#mark"/></svg><span>English <i>O'</i>Clock</span></div></div>
+      <p style="margin-top:14px">Dejá alrededor del logo un margen mínimo igual a la altura del isotipo dividida por 2 (<b>x</b>).</p></div>
+    <div class="card"><div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+      <div class="logo"><svg style="width:24px;height:24px"><use href="#mark"/></svg><span style="font-size:.9rem">English <i>O'</i>Clock</span></div>
+      <div class="logo"><svg style="width:16px;height:16px"><use href="#mark"/></svg></div></div>
+      <p style="margin-top:14px">Mínimo: <b>120 px</b> de ancho (30 mm) para el logo completo y <b>16 px</b> para el isotipo solo. En íconos de perfil y favicon usá solo el isotipo.</p></div>
+  </div>
+
+  <h3>Usos incorrectos</h3>
+  <ul class="dd no grid g2">
+    <li>No cambiar los colores del logo por otros fuera de la paleta.</li>
+    <li>No estirar, rotar ni inclinar el logo.</li>
+    <li>No agregar sombras, brillos ni degradados.</li>
+    <li>No colocarlo sobre fotos con poco contraste.</li>
+    <li>No usar otra tipografía para el nombre.</li>
+    <li>No dibujar la bandera completa dentro del logo.</li>
+  </ul>
+</div></section>
+
+<section id="color"><div class="wrap">
+  <div class="eyebrow"><b>03</b> Color</div>
+  <h2>Los colores de la Union Jack</h2>
+  <p class="lead">Tomamos el azul marino y el rojo de la bandera británica, con el blanco como respiro. Hacé clic en cualquier muestra para copiar su HEX.</p>
+
+  <div class="grid g3">
+    <button class="sw" data-copy="#012169"><div class="chip" style="background:#012169;color:#fff">Navy Union</div>
+      <dl><dt>Rol</dt><dd>Primario</dd><dt>HEX</dt><dd>#012169</dd><dt>RGB</dt><dd>1 · 33 · 105</dd><dt>CMYK</dt><dd>99 · 69 · 0 · 59</dd><dt>Pantone</dt><dd>~ 280 C</dd></dl></button>
+    <button class="sw" data-copy="#C8102E"><div class="chip" style="background:#C8102E;color:#fff">Crimson Union</div>
+      <dl><dt>Rol</dt><dd>Acento / CTA</dd><dt>HEX</dt><dd>#C8102E</dd><dt>RGB</dt><dd>200 · 16 · 46</dd><dt>CMYK</dt><dd>0 · 92 · 77 · 22</dd><dt>Pantone</dt><dd>~ 186 C</dd></dl></button>
+    <button class="sw" data-copy="#FFFFFF"><div class="chip" style="background:#fff;color:#00103A;border-bottom:1px solid #E4E9F4">Blanco</div>
+      <dl><dt>Rol</dt><dd>Fondo y aire</dd><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255 · 255 · 255</dd><dt>CMYK</dt><dd>0 · 0 · 0 · 0</dd><dt>Pantone</dt><dd>—</dd></dl></button>
+  </div>
+
+  <h3>Apoyo</h3>
+  <div class="grid g3">
+    <button class="sw" data-copy="#00103A"><div class="chip" style="background:#00103A;color:#fff">Ink</div><dl><dt>Uso</dt><dd>Fondos oscuros, títulos</dd><dt>HEX</dt><dd>#00103A</dd><dt>RGB</dt><dd>0 · 16 · 58</dd></dl></button>
+    <button class="sw" data-copy="#F6F7FB"><div class="chip" style="background:#F6F7FB;color:#00103A">Paper</div><dl><dt>Uso</dt><dd>Fondos alternos</dd><dt>HEX</dt><dd>#F6F7FB</dd><dt>RGB</dt><dd>246 · 247 · 251</dd></dl></button>
+    <button class="sw" data-copy="#E4E9F4"><div class="chip" style="background:#E4E9F4;color:#00103A">Mist</div><dl><dt>Uso</dt><dd>Bordes, chips, hover</dd><dt>HEX</dt><dd>#E4E9F4</dd><dt>RGB</dt><dd>228 · 233 · 244</dd></dl></button>
+    <button class="sw" data-copy="#1F2937"><div class="chip" style="background:#1F2937;color:#fff">Slate</div><dl><dt>Uso</dt><dd>Texto de cuerpo</dd><dt>HEX</dt><dd>#1F2937</dd><dt>RGB</dt><dd>31 · 41 · 55</dd></dl></button>
+    <button class="sw" data-copy="#566074"><div class="chip" style="background:#566074;color:#fff">Muted</div><dl><dt>Uso</dt><dd>Texto secundario</dd><dt>HEX</dt><dd>#566074</dd><dt>RGB</dt><dd>86 · 96 · 116</dd></dl></button>
+    <button class="sw" data-copy="#9E0D24"><div class="chip" style="background:#9E0D24;color:#fff">Crimson hover</div><dl><dt>Uso</dt><dd>Hover / pulsado</dd><dt>HEX</dt><dd>#9E0D24</dd><dt>RGB</dt><dd>158 · 13 · 36</dd></dl></button>
+  </div>
+  <p style="margin-top:12px;font-size:.85rem;color:var(--muted)">CMYK y Pantone son equivalencias orientativas: pedí siempre una prueba de color antes de imprimir en serie.</p>
+
+  <h3>Proporción de uso</h3>
+  <div class="bar" role="img" aria-label="60% blanco y paper, 30% azul marino, 10% rojo">
+    <div style="flex:60;background:#F6F7FB;color:#00103A;border:1px solid #E4E9F4">60% Blanco / Paper</div>
+    <div style="flex:30;background:#012169">30% Navy</div>
+    <div style="flex:10;background:#C8102E">10% Rojo</div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted)">El rojo es escaso a propósito: llama la atención solo donde importa (botones de acción, aguja del reloj, una palabra destacada).</p>
+
+  <h3>Combinaciones accesibles (WCAG AA)</h3>
+  <div class="grid g2">
+    <div class="pair" style="background:#fff;color:#012169;border:1px solid #E4E9F4">Navy sobre blanco <small>≈ 15:1 · AAA</small></div>
+    <div class="pair" style="background:#012169;color:#fff">Blanco sobre Navy <small>≈ 15:1 · AAA</small></div>
+    <div class="pair" style="background:#C8102E;color:#fff">Blanco sobre rojo <small>≈ 5.9:1 · AA</small></div>
+    <div class="pair" style="background:#fff;color:#C8102E;border:1px solid #E4E9F4">Rojo sobre blanco <small>≈ 5.9:1 · AA</small></div>
+    <div class="pair" style="background:#012169;color:#C8102E">Rojo sobre Navy <small>≈ 2.5:1 · ✕ no usar</small></div>
+    <div class="pair" style="background:#00103A;color:#FF5A72">Rojo claro #FF5A72 sobre Ink <small>≈ 6:1 · solo para detalles</small></div>
+  </div>
+</div></section>
+
+<section id="tipografia"><div class="wrap">
+  <div class="eyebrow"><b>04</b> Tipografía</div>
+  <h2>Moderna y legible</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Títulos</span><div class="spec" style="margin-top:12px">Aa</div><h4 style="margin-top:8px">Plus Jakarta Sans</h4><p>Pesos 600, 700 y 800. Títulos, botones, cifras y logo.</p></div>
+    <div class="card"><span class="tag">Cuerpo</span><div class="spec" style="margin-top:12px;font-family:var(--body);font-weight:500">Aa</div><h4 style="margin-top:8px">Inter</h4><p>Pesos 400, 500 y 600. Textos corridos, formularios y notas.</p></div>
+  </div>
+  <h3>Escala</h3>
+  <div class="scale">
+    <div><small>H1 · 800 · 56–60 px</small><span style="font:800 2.6rem var(--display);color:var(--ink)">Aprendé inglés a tu ritmo</span></div>
+    <div><small>H2 · 800 · 36–40 px</small><span style="font:800 1.9rem var(--display);color:var(--ink)">Programas para cada objetivo</span></div>
+    <div><small>H3 · 700 · 20 px</small><span style="font:700 1.25rem var(--display);color:var(--ink)">Business English</span></div>
+    <div><small>Cuerpo · 400 · 16–18 px</small><span>Clases virtuales en vivo, con enfoque práctico y horarios a medida.</span></div>
+    <div><small>Etiqueta · 600 · 12 px</small><span style="font:600 .75rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red)">Para empresas</span></div>
+  </div>
+  <p style="margin-top:16px;color:var(--muted)">Interlineado: 1.1–1.2 en títulos, 1.6 en texto. Alineación a la izquierda; centrá solo títulos cortos.</p>
+</div></section>
+
+<section id="grafico"><div class="wrap">
+  <div class="eyebrow"><b>05</b> Recurso gráfico</div>
+  <h2>La cruz y la franja</h2>
+  <p class="lead">En vez de copiar la bandera, usamos dos recursos que la evocan con sutileza. Así la marca se siente británica sin caer en el cliché.</p>
+  <div class="grid g2">
+    <div class="card dark" style="position:relative;overflow:hidden;min-height:240px">
+      <svg viewBox="0 0 200 200" style="position:absolute;right:-30px;top:-30px;width:260px;opacity:.9"><use href="#cross"/></svg>
+      <h4 style="position:relative">Cruz de marca</h4>
+      <p style="position:relative;max-width:240px">Cruz blanca con filo rojo, tomada de la bandera sin diagonales. Se usa grande, recortada por el borde y detrás del contenido, en portadas y piezas de redes.</p>
+    </div>
+    <div class="card">
+      <h4>Franja de acento</h4>
+      <div class="stripe" style="margin:18px 0"></div>
+      <p>Línea fina azul, blanca y roja para separar secciones, cerrar tarjetas o subrayar títulos. Altura: 6–10 px, siempre con extremos redondeados.</p>
+      <h4 style="margin-top:22px">Palabra destacada</h4>
+      <p style="margin-top:8px;font:800 1.6rem var(--display);color:var(--ink)">Inglés <em style="font-style:normal;background:var(--red);color:#fff;padding:0 .2em;border-radius:.15em">a tu hora</em></p>
+      <p style="margin-top:6px">Un solo resaltado rojo por pieza.</p>
+    </div>
+  </div>
+  <h3>Reglas</h3>
+  <ul class="dd grid g2">
+    <li>Máximo un recurso protagonista por pieza.</li>
+    <li>La cruz nunca lleva texto encima sin un fondo oscuro de por medio.</li>
+    <li>Esquinas redondeadas (16–24 px) en tarjetas y piezas.</li>
+    <li>Fotografía: personas reales, luz natural, pantallas y escritorios; evitá clichés turísticos de Londres.</li>
+  </ul>
+</div></section>
+
+<section id="ui"><div class="wrap">
+  <div class="eyebrow"><b>06</b> Interfaz</div>
+  <h2>Componentes del sitio</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h4>Botones</h4>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+        <span class="btn p">Agendar entrevista</span><span class="btn s">Hacer test rápido</span><span class="btn n">Ver programas</span>
+      </div>
+      <p style="margin-top:14px;font-size:.9rem">Rojo = acción principal (una por pantalla). Contorno navy = secundaria. Siempre en forma de píldora.</p>
+    </div>
+    <div class="card">
+      <h4>Tarjeta de programa</h4>
+      <div style="background:#fff;border:1px solid var(--mist);border-radius:20px;padding:18px;margin-top:14px">
+        <b style="font-family:var(--display);color:var(--ink)">Business English</b>
+        <div style="color:var(--navy);font-size:.85rem;font-weight:500">Profesionales y mandos medios</div>
+        <div style="color:var(--red);font-weight:600;font-size:.9rem;margin-top:10px">Consultar por este programa →</div>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:20px;color:var(--muted)">Foco visible: contorno rojo de 3 px. Movimiento sutil (elevación de 4 px en hover) y desactivado para quien prefiera menos animación.</p>
+</div></section>
+
+<section id="voz"><div class="wrap">
+  <div class="eyebrow"><b>07</b> Voz y tono</div>
+  <h2>Claros, directos, cercanos</h2>
+  <p class="lead">Español rioplatense con voseo, frases cortas y foco en lo que la persona va a lograr. Usamos inglés para ejemplos y nombres de programas, no para complicar.</p>
+  <div class="grid g2">
+    <div class="card"><span class="tag ok">Así sí</span>
+      <ul class="dd" style="margin-top:14px"><li>“Elegí el horario que mejor te quede.”</li><li>“Practicás conversación desde la primera clase.”</li><li>“Te armamos un plan a medida de tu objetivo.”</li></ul></div>
+    <div class="card"><span class="tag no">Así no</span>
+      <ul class="dd no" style="margin-top:14px"><li>“Ofrecemos soluciones integrales de capacitación lingüística.”</li><li>“¡¡¡Los mejores precios, no te lo pierdas!!!”</li><li>“Learn English now, super easy, 100% guaranteed.”</li></ul></div>
+  </div>
+  <h3>Principios</h3>
+  <div class="grid g3">
+    <div class="card"><h4>Beneficio primero</h4><p>Empezá por lo que la persona logra, después explicá cómo.</p></div>
+    <div class="card"><h4>Una idea por frase</h4><p>Si cuesta leerlo en voz alta, se reescribe.</p></div>
+    <div class="card"><h4>Sin exageraciones</h4><p>Nada de “garantizado” ni “milagroso”. Prometemos método y seguimiento.</p></div>
+  </div>
+  <h3>Lemas</h3>
+  <div class="grid g3">
+    <div class="card dark"><h4>Inglés a tu hora.</h4></div>
+    <div class="card dark"><h4>It's your time to speak.</h4></div>
+    <div class="card dark"><h4>Tu horario, tu inglés.</h4></div>
+  </div>
+</div></section>
+
+<section id="aplicaciones"><div class="wrap">
+  <div class="eyebrow"><b>08</b> Aplicaciones</div>
+  <h2>La marca en acción</h2>
+  <div class="grid g3">
+    <div class="post">
+      <svg class="cross" viewBox="0 0 200 200"><use href="#cross"/></svg>
+      <div class="logo rev"><svg style="width:32px;height:32px"><use href="#mark-rev"/></svg><span style="font-size:1.05rem">English <i style="color:#FF5A72">O'</i>Clock</span></div>
+      <h4>Tu reunión en inglés, <em>sin nervios</em>.</h4>
+      <span style="font:600 .85rem var(--display)">Business English · 100% online</span>
+    </div>
+    <div class="post" style="background:#fff;color:var(--ink);border:1px solid var(--mist)">
+      <div class="logo"><svg style="width:32px;height:32px"><use href="#mark"/></svg><span style="font-size:1.05rem">English <i>O'</i>Clock</span></div>
+      <div><h4 style="color:var(--ink)">¿Cuál es tu nivel?</h4><div class="stripe" style="margin:14px 0"></div><span class="btn p" style="font-size:.85rem;padding:10px 18px">Hacé el test</span></div>
+      <span style="font:600 .85rem var(--display);color:var(--muted)">@englishoclock.ar</span>
+    </div>
+    <div class="post" style="background:var(--red)">
+      <div class="logo rev"><svg style="width:32px;height:32px"><use href="#mark-red"/></svg><span style="font-size:1.05rem">English O'Clock</span></div>
+      <h4>Horarios a medida para tu equipo.</h4>
+      <span style="font:600 .85rem var(--display)">Propuestas corporativas</span>
+    </div>
+  </div>
+  <h3>Mensaje de WhatsApp</h3>
+  <div class="bubble">Hola! Me interesa el programa "Interview English". ¿Me pasan información y horarios disponibles?</div>
+  <h3>Firma de email</h3>
+  <div class="card" style="max-width:420px">
+    <div class="logo"><svg style="width:36px;height:36px"><use href="#mark"/></svg><span style="font-size:1.1rem">English <i>O'</i>Clock</span></div>
+    <div class="stripe" style="margin:12px 0"></div>
+    <div style="font-size:.9rem">support@englishoclock.com.ar<br />www.englishoclock.com.ar · @englishoclock.ar</div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">English O'Clock · Manual de marca v1.0 · Para dudas o autorizaciones de uso: support@englishoclock.com.ar</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  const toast=document.getElementById('toast');
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+    const v=b.dataset.copy; navigator.clipboard?.writeText(v);
+    toast.textContent='Copiado '+v; toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'),1400);
+  }));
+</script>
+</body>
+</html>

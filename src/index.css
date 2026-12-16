@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #00103A;
+  --color-navy-900: #0B2D80;
+  --color-royal: #012169;
+  --color-royal-soft: #E4E9F4;
+  --color-crimson: #C8102E;
+  --color-crimson-dark: #9E0D24;
+  --color-snow: #F6F7FB;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font-family: var(--font-sans); color: #00103A; background: #fff; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-display); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+:focus-visible { outline: 3px solid #C8102E; outline-offset: 2px; border-radius: 4px; }
+
+@keyframes tick { to { transform: rotate(360deg); } }
+.clock-minute { transform-origin: 50% 50%; animation: tick 20s linear infinite; }
+.clock-hour { transform-origin: 50% 50%; animation: tick 240s linear infinite; }
