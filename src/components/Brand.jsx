@@ -1,11 +1,17 @@
-import { Clock } from 'lucide-react'
+export function LogoMark({ light = false, className = 'h-9 w-9' }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill={light ? '#FFFFFF' : '#012169'} />
+      <circle cx="32" cy="32" r="18" fill="none" stroke={light ? '#012169' : '#FFFFFF'} strokeWidth="4" />
+      <path d="M32 21v11l7 4" fill="none" stroke="#C8102E" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
 export function Logo({ light = false }) {
   return (
     <span className="inline-flex items-center gap-2">
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-royal text-white">
-        <Clock size={20} strokeWidth={2.5} aria-hidden="true" />
-      </span>
+      <LogoMark light={light} />
       <span className={`font-display text-lg font-extrabold tracking-tight ${light ? 'text-white' : 'text-navy-950'}`}>
         English <span className={light ? 'text-[#FF5A72]' : 'text-crimson'}>O'</span>Clock
       </span>
